@@ -13,7 +13,7 @@ dependencies:
   - bioconda::dipcall>=0.3
   - bioconda::bcftools>=1.21
   - bioconda::pbmm2>=26.1.0
-  - bioconda::isoseq>=4.3.0
+  # - bioconda::isoseq>=4.3.0  # not used: TSS counts are taken from the read 5' ends (1_data/2_prepare/bam_5prime_tss_beds.py), not from isoseq collapse
   - bioconda::pb-cpg-tools>=3.0.0
   - bioconda::ucsc-twobittofa>=469
   - bioconda::ucsc-maskoutfa>=472
