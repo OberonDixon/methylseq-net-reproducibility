@@ -1,0 +1,54 @@
+# Basenji2-split version of preprocess_borzoi_short_read_cell_lines.gin: regions are the original Basenji2 train/valid/test windows (131072 bp, no padding), so the
+# sequence is 131072 bp with 1024 label bins of 128 bp. Splits are named train/valid/test (see 2_preprocessing/preprocess-basenji2.sh).
+# Everything else is unchanged.
+# Short-read cell line dataset: strand-merged bisulfite methylation (WGBS), ATAC-seq and CAGE for the 8 long-read cell lines that
+# have all three (GM12878 HepG2 THP-1 Jurkat Hek293 K562 H1 H9), named as in long_read_cell_lines_unphased.tsv. Same layout as the atlas
+# dataset (preprocess_borzoi_atlas.gin): one conditioning state per cell line, with ATAC and CAGE tasks.
+#
+# The cell lines and their files are listed in ../short_read_cell_lines.tsv. Methylation is given there as per-strand bisulfite
+# 'methyl.bw|cover.bw' pairs (ChIP-Atlas), which are strand-merged on loading (readers._load_bisulfite_track), and replicates are pooled by
+# the mean over the replicates that cover a CpG. ATAC is per-replicate RPM bigwigs and CAGE is the sorted, bgzipped, tabix-indexed
+# FANTOM5 CTSS files (cage_cell_lines_indexed); replicates of both are averaged.
+
+ref_genome = '/clusterfs/nilah/oberon/genomes/hg38.fa'
+regions_bed = '/clusterfs/nilah/oberon/repos/methylseq-net-reproducibility/reference/basenji2-human-splits/sequences.bed'
+methylation_directory = '/global/scratch/projects/vector_streetslab/oberon/datasets/bisulfite_cell_lines'
+atac_directory = '/global/scratch/projects/vector_streetslab/oberon/datasets/atac_cell_lines'
+cage_directory = '/global/scratch/projects/vector_streetslab/oberon/datasets/cage_cell_lines_indexed'
+match_file = '/clusterfs/nilah/oberon/repos/methylseq-net-reproducibility/configs/short_read_cell_lines.tsv'
+output_directory = '/global/scratch/projects/vector_streetslab/oberon/methylseqnet_manuscript_datasets/short_read_cell_lines_basenji2split/'
+label_bin_size = 128
+label_num_bins = 1024
+seq_length = 131072
+
+MultiMethylWriter.track_length = %label_num_bins
+MultiMethylWriter.seq_length = %seq_length
+MultiMethylWriter.mask = True
+
+RegionBedParser.regions_bed = %regions_bed
+RegionBedParser.seq_length = %seq_length
+
+# Both label types are normalized to counts per billion of the library total. Unlike the atlas ATAC bigwigs, which were already
+# normalized per billion (normalize_counts_per=None there), these ATAC bigwigs are RPM, so they are normalized here, as the CAGE is.
+# Soft clipping is the default: values above 'clip' (32 for ATAC, 384 for CAGE, in the TSV) are soft-clipped, and 'scale' has no effect.
+MultiBigWigLabelHandler.normalize_counts_per = 1e9
+MultiBedGzLabelHandler.normalize_counts_per = 1e9
+# The total counts of an ATAC bigwig are a scan of the whole file (~20 GB for all of them, per fold job), which was very slow on a loaded filesystem and never changes,
+# so they are cached once in this directory and every job reads the cache.
+MultiBigWigLabelHandler.total_counts_cache_dir = '/global/scratch/projects/vector_streetslab/oberon/methylseqnet_manuscript_datasets/short_read_cell_lines_library_totals'
+
+MultiMethylAtacCageAtlases.ref_genome = %ref_genome
+MultiMethylAtacCageAtlases.methylation_directory = %methylation_directory
+MultiMethylAtacCageAtlases.atac_directory = %atac_directory
+MultiMethylAtacCageAtlases.cage_directory = %cage_directory
+MultiMethylAtacCageAtlases.match_file = %match_file
+MultiMethylAtacCageAtlases.label_bin_size = %label_bin_size
+MultiMethylAtacCageAtlases.label_num_bins = %label_num_bins
+MultiMethylAtacCageAtlases.normalize_label_gc = False
+MultiMethylAtacCageAtlases.binarize_labels = False
+
+PreprocessingPipeline.sample_generator = @RegionBedParser()
+PreprocessingPipeline.multitask_io_handler = @MultiMethylAtacCageAtlases()
+PreprocessingPipeline.dataset_writer_class = @MultiMethylWriter
+PreprocessingPipeline.output_directory = %output_directory
+PreprocessingPipeline.samples_per_batch = 1
