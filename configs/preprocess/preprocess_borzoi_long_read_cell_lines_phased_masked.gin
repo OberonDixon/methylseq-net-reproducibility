@@ -13,7 +13,7 @@
 # Otherwise the same as preprocess_borzoi_long_read_cell_lines_phased_unmasked.gin, which is the comparison.
 
 ref_genome = '/clusterfs/nilah/oberon/genomes/hg38.fa'
-regions_bed = '/clusterfs/nilah/oberon/repos/methylseq-net-reproducibility/reference/borzoi-human-splits/sequences_human.bed'
+regions_bed = '/clusterfs/nilah/oberon/repos/methylseq-net-reproducibility/reference/holdout-intersection/sequences_human+fold4+basenji2-holdout.bed'
 cell_lines_tsv = '/clusterfs/nilah/oberon/repos/methylseq-net-reproducibility/configs/long_read_cell_lines_phased.tsv'
 output_directory = '/global/scratch/projects/vector_streetslab/oberon/methylseqnet_manuscript_datasets/long_read_cell_lines_phased_masked_5prime/'
 label_bin_size = 128

@@ -1,0 +1,11 @@
+fold4: 6910 windows, 345.6 Mb unique
+fold4+basenji2-holdout: 1253 windows (18.1%), 64.0 Mb unique
+windows per chromosome:
+  chr2	950
+  chr18	127
+  chr3	108
+  chr20	33
+  chrX	19
+  chr8	7
+  chr4	6
+  chr22	3

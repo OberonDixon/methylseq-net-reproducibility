@@ -8,7 +8,7 @@
 # FANTOM5 CTSS files (cage_cell_lines_indexed); replicates of both are averaged.
 
 ref_genome = '/clusterfs/nilah/oberon/genomes/hg38.fa'
-regions_bed = '/clusterfs/nilah/oberon/repos/methylseq-net-reproducibility/reference/borzoi-human-splits/sequences_human.bed'
+regions_bed = '/clusterfs/nilah/oberon/repos/methylseq-net-reproducibility/reference/holdout-intersection/sequences_human+fold4+basenji2-holdout.bed'
 methylation_directory = '/global/scratch/projects/vector_streetslab/oberon/datasets/bisulfite_cell_lines'
 atac_directory = '/global/scratch/projects/vector_streetslab/oberon/datasets/atac_cell_lines'
 cage_directory = '/global/scratch/projects/vector_streetslab/oberon/datasets/cage_cell_lines_indexed'

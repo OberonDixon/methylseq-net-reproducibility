@@ -5,7 +5,7 @@
 # are the 5' ends of the reads (1_data/2_prepare/bam_5prime_tss_beds.py), hence the 5prime in the output directory.
 
 ref_genome = '/clusterfs/nilah/oberon/genomes/hg38.fa'
-regions_bed = '/clusterfs/nilah/oberon/repos/methylseq-net-reproducibility/reference/borzoi-human-splits/sequences_human.bed'
+regions_bed = '/clusterfs/nilah/oberon/repos/methylseq-net-reproducibility/reference/holdout-intersection/sequences_human+fold4+basenji2-holdout.bed'
 cell_lines_tsv = '/clusterfs/nilah/oberon/repos/methylseq-net-reproducibility/configs/long_read_cell_lines_unphased.tsv'
 output_directory = '/global/scratch/projects/vector_streetslab/oberon/methylseqnet_manuscript_datasets/long_read_cell_lines_unphased_5prime/'
 label_bin_size = 128

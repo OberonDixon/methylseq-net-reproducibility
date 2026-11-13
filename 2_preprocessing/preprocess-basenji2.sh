@@ -10,8 +10,7 @@
 #SBATCH --array=0-11 # 4 datasets x 3 splits: tasks 0-2 atlas, 3-5 unphased long-read, 6-8 phased masked long-read, 9-11 short-read (each train,valid,test).
 
 # Preprocess the four datasets on the original Basenji2 train/valid/test split (reference/basenji2-human-splits/sequences.bed, 131072 bp
-# windows) instead of the Borzoi folds, for training the Basenji2-based models without overlap between their pretraining data and our
-# validation/test regions. One (dataset, split) per array task so that they run in parallel on different nodes.
+# windows) instead of the Borzoi folds. One (dataset, split) per array task so that they run in parallel on different nodes.
 module load anaconda3
 source "$(conda info --base)/etc/profile.d/conda.sh"
 source activate methylseqnet-reproducibility

@@ -1,5 +1,5 @@
 ref_genome = '/clusterfs/nilah/oberon/genomes/hg38.fa'
-regions_bed = '/clusterfs/nilah/oberon/repos/methylseq-net-reproducibility/reference/borzoi-human-splits/sequences_human.bed'
+regions_bed = '/clusterfs/nilah/oberon/repos/methylseq-net-reproducibility/reference/holdout-intersection/sequences_human+fold4+basenji2-holdout.bed'
 methylation_directory = '/global/scratch/users/dixonluinenburg/methylation_atlas/GSE186458_RAW'
 atac_directory = '/global/scratch/users/dixonluinenburg/atac_atlas/bigwigs'
 cage_directory = '/global/scratch/users/dixonluinenburg/cage_atlas/hg38_v9'

@@ -1,1 +1,1 @@
-Original Basenji2 human training split (131072 bp windows; train/valid/test). Copied from /clusterfs/nilah/oberon/datasets/basenji2_human_training/sequences.bed (same data as https://github.com/calico/basenji/tree/master/manuscripts/cross2020 sequences).
+https://console.cloud.google.com/storage/browser/basenji_barnyard/data/human
