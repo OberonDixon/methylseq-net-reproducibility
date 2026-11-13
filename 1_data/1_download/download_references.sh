@@ -60,4 +60,6 @@ cp ../../reference/imprinted_genes.csv "$ANNOTATIONS_DIR/imprinted_genes.csv"
 
 cp -r ../../reference/pwms "$ANNOTATIONS_DIR/pwms"
 
-cp -r ../../borzoi-human-splits "$ANNOTATIONS_DIR/borzoi-human-splits"
+cp -r ../../reference/borzoi-human-splits "$ANNOTATIONS_DIR/borzoi-human-splits"
+
+cp -r ../../reference/basenji2-human-splits "$ANNOTATIONS_DIR/basenji2-human-splits"

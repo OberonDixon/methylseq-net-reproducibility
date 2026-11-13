@@ -1,14 +1,20 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# TSS count beds of the Vollger Iso-Seq BAMs for the cell lines in vollger_cell_lines (GM12878 is handled at higher depth by
-# prepare_gm12878.sh). The BAMs already carry whatshap HP tags, so there is no haplotagging here: bam_5prime_tss_beds.py counts
-# the 5' ends of the reads of each BAM into the beds of all reads and of the HP1 and HP2 reads (see its docstring).
+# TSS count beds of the Vollger et al. Iso-Seq BAMs in the vollger_isoseq dataset: the cell lines of vollger_cell_lines (GM12878 is
+# handled at higher depth by prepare_gm12878.sh) and the untreated fibroblasts of UDN318336 (library PS00449). These BAMs went
+# through `isoseq refine`, so their strand is already the transcript strand (do not orient them with orient_bam_dldr.py), and they
+# already carry whatshap HP tags, made with the phased VCF of their sample, the same VCF that phases the Fiber-seq and 5mC HP tracks
+# of the sample. So there is no haplotagging here: bam_5prime_tss_beds.py counts the 5' ends of the reads of each BAM into the beds
+# of all reads and of the HP1 and HP2 reads (see its docstring).
 #
+# Usage: prepare_isoseq_5prime_beds.sh [SAMPLE ...]
+# With no arguments every sample in the list below is processed, otherwise only the given sample IDs (e.g. PS00449 for UDN318336).
 # A sample whose three beds exist is skipped, so the script can be re-run to resume. Environment:
 #   ISOSEQ_DIR      the Iso-Seq dataset directory
 #   BED_DIR         where the beds go, default ${ISOSEQ_DIR}/beds_5prime
 #   FORCE_BEDS=1    redo the beds even if they exist
+#   JOBS, THREADS   samples processed concurrently (default 4) and BAM decompression threads per sample (default 4)
 #   PYTHON          the python to use, which needs pysam (default: python)
 ISOSEQ_DIR="${ISOSEQ_DIR:-/global/scratch/projects/vector_streetslab/oberon/datasets/vollger_isoseq}"
 BAM_DIR="${ISOSEQ_DIR}/bams"
@@ -33,14 +39,27 @@ mkdir -p "$BED_DIR" "$LOG_DIR"
 #   THP-1 PS01326 -> PS01327, Jurkat PS01329 -> PS01330, Hek293 PS01332 -> PS01333,
 #   Hap1 PS01367 -> PS01368, K562 PS01370 -> PS01371, H1 PS01373 -> PS01374,
 #   H9 PS01376 -> PS01377
-SAMPLES=(
+# and UDN318336 fibroblasts without cycloheximide: Iso-Seq PS00449 (the cycloheximide-treated library PS00450 is not used)
+# Each sample ID has a BAM ${BAM_DIR}/<bam name>.tagged.bam
+declare -A BAM_NAMES
+for sample in PS01309 PS01318 PS01321 PS01327 PS01330 PS01333 PS01368 PS01371 PS01374 PS01377; do
+    BAM_NAMES[$sample]="ENCODE-${sample}_untreated_${sample}"
+done
+BAM_NAMES[PS00449]="UDN318336_untreated_PS00449"
+ALL_SAMPLES=(
     PS01309 PS01318 PS01321 PS01327 PS01330
     PS01333 PS01368 PS01371 PS01374 PS01377
+    PS00449
 )
+SAMPLES=("$@")
+(( ${#SAMPLES[@]} )) || SAMPLES=("${ALL_SAMPLES[@]}")
+for sample in "${SAMPLES[@]}"; do
+    [[ -n "${BAM_NAMES[$sample]:-}" ]] || { echo "Error: unknown sample ${sample}; known: ${ALL_SAMPLES[*]}" >&2; exit 1; }
+done
 
 process_sample() {
     local sample="$1"
-    local name="ENCODE-${sample}_untreated_${sample}"
+    local name="${BAM_NAMES[$sample]}"
     local bam="${BAM_DIR}/${name}.tagged.bam"
     local unphased_bed="${BED_DIR}/${name}.tss.counts.bed.gz"
     local hp1_bed="${BED_DIR}/${name}.HP1.tss.counts.bed.gz"

@@ -4,7 +4,7 @@ set -euo pipefail
 # GM12878 (NA12878) Kinnex Iso-Seq. The unoriented BAM from the Vollger et al. download is haplotagged with whatshap and oriented
 # by its segment-adapter tags (orient_bam_dldr.py explains why); bam_5prime_tss_beds.py then counts the 5' ends of its reads into
 # the TSS count beds of all reads and of the HP1 and HP2 reads (see its docstring). The same final step as
-# prepare_cell_lines_isoseq.sh for the other cell lines, whose BAMs come already haplotagged; here the haplotagged, oriented BAM
+# prepare_isoseq_5prime_beds.sh for the other cell lines, whose BAMs come already haplotagged; here the haplotagged, oriented BAM
 # has to be made first.
 #
 # Each step is skipped when its outputs exist, so the script can be re-run to resume. The haplotagged BAM (and so the phased VCF
