@@ -1,13 +1,13 @@
 #!/bin/bash
 #SBATCH --job-name=preprocess-borzoi-split
-#SBATCH --account=fc_streets
+#SBATCH --account=fc_nilah
 #SBATCH --partition=savio3
 #SBATCH --qos=savio_normal
 #SBATCH --nodes=1
 #SBATCH --time=16:00:00
 #SBATCH --output=/clusterfs/nilah/oberon/lightning/sbatch_logs/preprocess_methylseqnet_%A_%a.out
 #SBATCH --error=/clusterfs/nilah/oberon/lightning/sbatch_logs/preprocess_methylseqnet_%A_%a.err
-#SBATCH --array=0-7 # Specify the range of array jobs (e.g., 0-2 for 3 configs)
+#SBATCH --array=8 # one task per entry of DATASET_SPLITS (0-7 the folds, 8 fold4+basenji2-holdout)
 
 # Command(s) to run:
 # Run folds separately only different nodes to speed up preprocessingq
@@ -22,11 +22,13 @@ DATASET_SPLITS=(
     "fold5"
     "fold6"
     "fold7"
+    "fold4+basenji2-holdout"
 )
 
 CONFIG_DIR=$(methylseqnet-repro-path configs)
 
 CONFIG_FILES=(
+    "$CONFIG_DIR/preprocess/preprocess_borzoi_atlas.gin"
     "$CONFIG_DIR/preprocess/preprocess_borzoi_atlas.gin"
     "$CONFIG_DIR/preprocess/preprocess_borzoi_atlas.gin"
     "$CONFIG_DIR/preprocess/preprocess_borzoi_atlas.gin"

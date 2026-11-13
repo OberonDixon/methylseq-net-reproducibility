@@ -1,13 +1,13 @@
 #!/bin/bash
 #SBATCH --job-name=preprocess-short-read-cell-lines
-#SBATCH --account=fc_streets
+#SBATCH --account=fc_nilah
 #SBATCH --partition=savio3
 #SBATCH --qos=savio_normal
 #SBATCH --nodes=1
 #SBATCH --time=16:00:00
 #SBATCH --output=/clusterfs/nilah/oberon/lightning/sbatch_logs/preprocess_shortreadcelllines_%A_%a.out
 #SBATCH --error=/clusterfs/nilah/oberon/lightning/sbatch_logs/preprocess_shortreadcelllines_%A_%a.err
-#SBATCH --array=0-7 # one task per fold
+#SBATCH --array=8 # one task per entry of DATASET_SPLITS (0-7 the folds, 8 fold4+basenji2-holdout)
 
 # Preprocess the short-read cell line dataset (bisulfite + ATAC + CAGE for 8 cell lines), one fold per array task so that the folds
 # run in parallel on different nodes.
@@ -22,6 +22,7 @@ DATASET_SPLITS=(
     "fold5"
     "fold6"
     "fold7"
+    "fold4+basenji2-holdout"
 )
 
 CONFIG_DIR=$(methylseqnet-repro-path configs)

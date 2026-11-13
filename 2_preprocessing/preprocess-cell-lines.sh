@@ -7,7 +7,7 @@
 #SBATCH --time=16:00:00
 #SBATCH --output=/clusterfs/nilah/oberon/lightning/sbatch_logs/preprocess_methylseqnet_%A_%a.out
 #SBATCH --error=/clusterfs/nilah/oberon/lightning/sbatch_logs/preprocess_methylseqnet_%A_%a.err
-#SBATCH --array=0-23 # 8 folds x 3 configs, in the order of CONFIG_FILES below: tasks 0-7 phased unmasked, 8-15 unphased, 16-23 phased masked.
+#SBATCH --array=17,26 # 9 splits x 3 configs, in the order of CONFIG_FILES below: tasks 0-8 phased unmasked, 9-17 unphased, 18-26 phased masked; the 9th split of each is fold4+basenji2-holdout (tasks 8, 17, 26).
 
 # Command(s) to run:
 # Run folds and configs separately on different nodes to speed up preprocessing
@@ -24,6 +24,7 @@ DATASET_SPLITS=(
     "fold5"
     "fold6"
     "fold7"
+    "fold4+basenji2-holdout"
 )
 
 CONFIG_DIR=$(methylseqnet-repro-path configs)
