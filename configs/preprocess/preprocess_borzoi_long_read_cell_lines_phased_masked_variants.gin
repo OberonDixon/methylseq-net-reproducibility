@@ -1,0 +1,13 @@
+# Inference datasets with the sequence of each cell line's own haplotypes, to test whether the model generalizes to the effects of the variants of a
+# cell line. Same settings and labels as preprocess_borzoi_long_read_cell_lines_phased_masked.gin (included below); the differences are:
+#   * apply_variants: the sequence of phase i is the reference with the SNVs of haplotype i+1 of the line's VCF (vcf_file of the cell lines TSV) applied,
+#     with no haplotype fasta on disk. The sequence is shared by the cell lines of a dataset, so each dataset has exactly one cell line: select it with
+#       --gin-param "PhasedFiberRNA.state_names=['HepG2']" --gin-param "PreprocessingPipeline.output_directory='<root>/HepG2'"
+#     (see 2_preprocessing/preprocess-cell-lines-variants.sh). The two phases of a dataset are the two haplotypes of its cell line.
+#   * Training uses the reference sequence only; these datasets are for prediction.
+# GM12878 and Hap1 have no vcf_file in the TSV and cannot be selected with apply_variants.
+include '/clusterfs/nilah/oberon/repos/methylseq-net-reproducibility/configs/preprocess/preprocess_borzoi_long_read_cell_lines_phased_masked.gin'
+
+output_directory = '/global/scratch/projects/vector_streetslab/oberon/methylseqnet_manuscript_datasets/long_read_cell_lines_phased_masked_5prime_variants/'
+PreprocessingPipeline.output_directory = %output_directory
+PhasedFiberRNA.apply_variants = True
