@@ -1,3 +1,8 @@
+# Versions are pinned to the environment the manuscript's data was prepared and its models trained in.
+# The tools below each decide what the prepared data actually contains -- how reads are aligned, which
+# variants pass, how haplotypes are assigned, how methylation is called -- so a floor here would let a
+# rebuild produce different data from the same commands. Python packages that only plot or explore keep
+# floors, in pyproject.toml; see the pinning policy there.
 name: methylseqnet-reproducibility
 channels:
   - nanoporetech
@@ -6,18 +11,18 @@ channels:
   - bioconda
   - defaults
 dependencies:
-  - python=3.12
+  - python=3.12.16
   - pip>=24.0
-  - bioconda::htslib>=1.21
-  - bioconda::whatshap>=2.4
-  - bioconda::dipcall>=0.3
-  - bioconda::bcftools>=1.21
-  - bioconda::bedtools>=2.31
-  - bioconda::pbmm2>=26.1.0
+  - bioconda::htslib=1.25
+  - bioconda::whatshap=2.8
+  - bioconda::dipcall=0.3
+  - bioconda::bcftools=1.25
+  - bioconda::bedtools=2.31.1
+  - bioconda::pbmm2=26.2.99
   # - bioconda::isoseq>=4.3.0  # not used: TSS counts are taken from the read 5' ends (1_data/2_prepare/bam_5prime_tss_beds.py), not from isoseq collapse
-  - bioconda::pb-cpg-tools>=3.0.0
-  - bioconda::fibertools-rs>=0.13.1
-  - bioconda::ucsc-twobittofa>=469
-  - bioconda::ucsc-maskoutfa>=472
+  - bioconda::pb-cpg-tools=3.0.0
+  - bioconda::fibertools-rs=0.13.1
+  - bioconda::ucsc-twobittofa=502
+  - bioconda::ucsc-maskoutfa=502
   - pip:
     - -e .
