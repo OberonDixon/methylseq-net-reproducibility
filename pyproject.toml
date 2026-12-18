@@ -7,10 +7,9 @@ name = "methylseqnet_repro"
 version = "0.0.1"
 requires-python = ">=3.12"
 dependencies = [
-    # An absolute path to a clone on one machine: it does not resolve anywhere else, so a second
-    # install needs this line repointed (or `pip install -e ../methylseq-net` run first). The pinned
-    # dependency versions that decide what the model computes live in that package's pyproject.toml.
-    "methylseqnet[dev] @ file:///clusterfs/nilah/oberon/repos/methylseq-net",
+    # Not on PyPI yet; environment.yml installs it editable from a sibling clone. Named without a
+    # path because pip will not resolve a `@ file:` reference and an editable install together.
+    "methylseqnet[dev]",
     "ipykernel>=6.29.4",
     "ipywidgets>=8.1.3",
     "seaborn>=0.13.2",

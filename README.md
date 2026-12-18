@@ -7,14 +7,15 @@ Running the MethylSeqNet pipeline end-to-end requires about 12TB of disk space (
 
 ## Installation and setup
 
-Clone the repository and navigate into the top-level directory containing `environment.yml` and `pyproject.toml`. 
+Clone this repository and the `methylseq-net` model package beside it, then navigate into this one, the top-level directory containing `environment.yml` and `pyproject.toml`. The two must be siblings: `methylseqnet` is not on PyPI yet, so `environment.yml` installs it from `../methylseq-net`, relative to where you run `conda`.
 
 ```
+git clone https://github.com/OberonDixon/methylseq-net
 git clone https://github.com/OberonDixon/methylseq-net-reproducibility
 cd methylseq-net-reproducibility
 ```
 
-Create a conda environment by running this following command. This will install the `methylseqnet_repro` python package in editable mode so any code changes will be reflected whenever the python kernel is re-started and the `methylseqnet` core package from the latest git commit from https://github.com/OberonDixon/methylseq-net. Conda dependencies necessary for preprocessing and downstream analysis are also installed.
+Create a conda environment by running the following command. This installs the `methylseqnet_repro` and `methylseqnet` python packages in editable mode, so any code changes will be reflected whenever the python kernel is re-started. Conda dependencies necessary for preprocessing and downstream analysis are also installed.
 
 ```
 conda env create -f environment.yml
